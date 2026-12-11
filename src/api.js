@@ -36,7 +36,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`,
   `CREATE TABLE IF NOT EXISTS docs (user_id TEXT NOT NULL, name TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, name))`,
-  `CREATE TABLE IF NOT EXISTS counters (key TEXT PRIMARY KEY, n INTEGER NOT NULL)`
+  `CREATE TABLE IF NOT EXISTS counters (key TEXT PRIMARY KEY, n INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, detail TEXT)`
 ];
 let schemaReady = false;
 
@@ -85,6 +86,7 @@ export async function handleApi(request, env) {
     return json({ error: 'Rota não encontrada.' }, 404);
   } catch (e) {
     console.error('api error', path, e && e.stack || e);
+    try { await logEvent(env, 'api_error', path + ' ' + String(e && e.message || e).slice(0, 300)); } catch (x) {}
     return json({ error: 'Erro no servidor.' }, 500);
   }
 }
@@ -137,9 +139,12 @@ async function authStart(request, env) {
     })
   });
   if (!res.ok) {
-    console.error('resend', res.status, await res.text());
+    const detail = res.status + ' ' + (await res.text()).slice(0, 500);
+    console.error('resend', detail);
+    await logEvent(env, 'resend_error', detail);
     return json({ error: 'Não consegui enviar o e-mail agora.' }, 502);
   }
+  await logEvent(env, 'code_sent', email.replace(/^(.).*(@.*)$/, '$1***$2'));
   return json({ ok: true });
 }
 
@@ -273,6 +278,14 @@ async function ai(request, env, user) {
 }
 
 /* ---------- utilidades ---------- */
+
+// Registro curto de falhas no próprio banco, para diagnóstico sem depender do painel. Guarda 200 linhas.
+async function logEvent(env, kind, detail) {
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO events (at, kind, detail) VALUES (?, ?, ?)').bind(Date.now(), kind, detail || null),
+    env.DB.prepare('DELETE FROM events WHERE id <= (SELECT MAX(id) - 200 FROM events)')
+  ]);
+}
 
 async function bump(env, key, max) {
   const row = await env.DB.prepare('INSERT INTO counters (key, n) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET n = n + 1 RETURNING n').bind(key).first();
