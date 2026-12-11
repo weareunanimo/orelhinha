@@ -1,0 +1,10 @@
+# Configuração do projeto Pages. Este arquivo é a fonte da verdade: bindings não se editam pelo painel.
+# Segredos (ANTHROPIC_API_KEY, RESEND_API_KEY) ficam no painel, nunca aqui.
+name = "orelhinha"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orelhinha"
+database_id = "14b622d4-d443-48e2-9fdf-f37f477a3872"
