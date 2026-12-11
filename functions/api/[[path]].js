@@ -5,7 +5,8 @@
 // Código digitado no app, e não link, porque no iPhone o app instalado na tela de início
 // não compartilha cookies com o Safari: um link abriria a sessão no lugar errado.
 //   POST /api/auth/logout                  encerra a sessão
-//   GET  /api/me                           {id, email} ou 401
+//   GET  /api/status                       {login, ai}: o que está ligado neste servidor
+//   GET  /api/me                           {id, email, ai} ou 401
 //   GET  /api/doc/:name                    documento JSON do usuário (ex.: estante)
 //   PUT  /api/doc/:name                    grava o documento
 //   POST /api/ai          {prompt, image?} chama a IA e devolve {text}
@@ -13,7 +14,7 @@
 // Bindings esperados (Pages > Settings):
 //   DB                  banco D1
 //   ANTHROPIC_API_KEY   secret opcional; sem ele a IA fica desligada
-//   RESEND_API_KEY      secret
+//   RESEND_API_KEY      secret opcional; sem ele o login fica desligado e o app funciona só no aparelho
 //   EMAIL_FROM          opcional, ex.: "Orelhinha <oi@orelhinha.app>"
 //   AI_MODEL            opcional, padrão claude-haiku-5-5
 //   AI_DAILY_PER_USER   opcional, padrão 60
@@ -59,6 +60,8 @@ export async function onRequest(ctx) {
       if (origin && origin !== url.origin) return json({ error: 'Origem não permitida.' }, 403);
     }
 
+    if (path === 'status' && request.method === 'GET') return json({ login: loginOn(env), ai: aiOn(env) });
+    if (path.startsWith('auth/') && path !== 'auth/logout' && !loginOn(env)) return json({ error: 'O login está desligado.' }, 503);
     if (path === 'auth/start' && request.method === 'POST') return authStart(request, env);
     if (path === 'auth/verify' && request.method === 'POST') return authVerify(request, env, url);
     if (path === 'auth/logout' && request.method === 'POST') return authLogout(request, env);
@@ -88,6 +91,9 @@ export async function onRequest(ctx) {
 }
 
 /* ---------- auth ---------- */
+
+// O login depende de mandar o código por e-mail. Sem a chave do Resend, fica desligado.
+function loginOn(env) { return !!env.RESEND_API_KEY || env.DEV_MODE === '1'; }
 
 function cleanEmail(v) {
   const email = String(v || '').trim().toLowerCase();

@@ -6,12 +6,19 @@
   'use strict';
   if (window.claude && typeof window.claude.use === 'function') return; // dentro do Claude, usa o original
 
+  // O que o servidor tem ligado. Sem login, o app funciona só neste aparelho, como no artifact.
+  var statusPromise = fetch('/api/status', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .catch(function () { return {}; });
+
   var mePromise = null;
   function me() {
     if (!mePromise) {
-      mePromise = fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
+      mePromise = statusPromise.then(function (st) {
+        if (!st.login) return null;
+        return fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; });
+      }).catch(function () { return null; });
     }
     return mePromise;
   }
@@ -218,12 +225,13 @@
     }, function () { if (typeof app.toast === 'function') app.toast('Não consegui sair agora. Tente de novo.'); var b = document.querySelector('[data-oc="logout"]'); if (b) { b.disabled = false; b.textContent = 'Sair da conta'; } });
   }
 
-  var who = null;
-  me().then(function (m) { who = m; var app = window.orelhinhaApp; if (app && typeof app.renderPerfil === 'function') { try { app.renderPerfil(); } catch (e) {} } });
+  var who = null, loginOn = false;
+  statusPromise.then(function (st) { loginOn = !!st.login; return me(); }).then(function (m) { who = m; var app = window.orelhinhaApp; if (app && typeof app.renderPerfil === 'function') { try { app.renderPerfil(); } catch (e) {} } });
 
   window.orelhinhaCloud = {
     // Trecho que o Perfil mostra no cartão "Dados e privacidade".
     perfilHTML: function () {
+      if (!loginOn) return '';
       if (who) {
         return '<p class="oc-who">Conta: ' + esc(who.email) + '</p>' +
           '<div class="pf-stack"><button type="button" class="btn" data-oc="logout">Sair da conta</button></div>';

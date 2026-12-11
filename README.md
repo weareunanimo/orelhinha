@@ -17,10 +17,10 @@ As tabelas do banco são criadas sozinhas na primeira chamada. Não há migraç�
 O banco D1 `orelhinha` já existe e já tem as tabelas. O `wrangler.toml` liga o banco ao site como `DB` e define a pasta `public`, então nada disso se configura no painel.
 
 1. **Site:** Workers & Pages, Create, Pages, Connect to Git, repositório `orelhinha`. O nome do projeto precisa ser `orelhinha`. Framework preset None, build command vazio, build output directory `public`.
-2. **Segredos:** no projeto, Settings, Variables and Secrets, tipo Secret, em Production:
-   - `RESEND_API_KEY`, chave do Resend (resend.com), para mandar o código por e-mail
-   - `ANTHROPIC_API_KEY`, opcional. Sem ela a IA fica desligada e o app usa os caminhos sem IA (busca na estante, cadastro manual). Com ela, liga sozinha.
-3. Deployments, Retry deployment, para os segredos valerem.
+2. **Segredos (opcionais):** no projeto, Settings, Variables and Secrets, tipo Secret, em Production. Cada um liga uma parte sozinho, sem mexer no código:
+   - `RESEND_API_KEY`, chave do Resend (resend.com). Liga o login por código no e-mail e a estante salva na conta. Sem ela, o app funciona só no aparelho, como no artifact, e o botão Entrar não aparece.
+   - `ANTHROPIC_API_KEY`, chave da Anthropic. Liga a IA. Sem ela, o app usa a busca na estante e o cadastro manual.
+3. Se criar algum segredo, vá em Deployments, Retry deployment, para ele valer.
 
 Variáveis opcionais: `EMAIL_FROM` (precisa do domínio verificado no Resend), `AI_MODEL` (padrão `claude-haiku-5-5`), `AI_DAILY_PER_USER` (60), `AI_DAILY_TOTAL` (1500), `EMAIL_DAILY_TOTAL` (90).
 
