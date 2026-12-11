@@ -6,6 +6,12 @@
   'use strict';
   if (window.claude && typeof window.claude.use === 'function') return; // dentro do Claude, usa o original
 
+  // Logo depois de entrar: grava a estante da conta neste aparelho antes de o app ler o armazenamento.
+  try {
+    var pull = sessionStorage.getItem('oc-pull');
+    if (pull) { sessionStorage.removeItem('oc-pull'); pull = JSON.parse(pull); if (pull && pull.k && pull.v) localStorage.setItem(pull.k, JSON.stringify(pull.v)); }
+  } catch (e) {}
+
   // O que o servidor tem ligado. Sem login, o app funciona só neste aparelho, como no artifact.
   var statusPromise = fetch('/api/status', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : {}; })
@@ -196,7 +202,22 @@
       if (code.length !== 6) { err = 'O código tem 6 números.'; render(); return; }
       busy = true; err = ''; render();
       api('auth/verify', { method: 'POST', body: JSON.stringify({ email: email, code: code }) }).then(function () {
-        try { sessionStorage.setItem('oc-toast', 'Pronto. Sua estante agora fica salva na sua conta.'); } catch (e) {}
+        // Ao entrar, a estante da conta vale mais que a deste aparelho: ela é gravada aqui antes de recarregar.
+        // Sem isso, um aparelho novo que fechou o onboarding teria uma data de mudança mais recente e
+        // sobrescreveria a conta. A cópia local fica guardada à parte. Se a conta ainda não tem estante,
+        // a deste aparelho sobe.
+        return api('doc/estante', { method: 'GET' }).then(function (b) {
+          var app = window.orelhinhaApp || {};
+          var had = b && b.exists;
+          try {
+            var local = app.lsKey ? localStorage.getItem(app.lsKey) : null;
+            if (had && local) localStorage.setItem('orelhinha-copia-antes-de-entrar', local);
+            // O app salva o estado em memória ao sair da página, então a troca só acontece depois de recarregar.
+            if (had && app.lsKey && b.data && b.data.state) sessionStorage.setItem('oc-pull', JSON.stringify({ k: app.lsKey, v: b.data.state }));
+            sessionStorage.setItem('oc-toast', had ? 'Pronto. Sua estante voltou para este aparelho.' : 'Pronto. Sua estante agora fica salva na sua conta.');
+          } catch (e) {}
+        }, function () {});
+      }).then(function () {
         location.reload();
       }, function (e) { busy = false; err = e.message; render(); var c = document.getElementById('oc-code'); if (c) c.select(); });
     }
