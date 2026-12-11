@@ -1,4 +1,4 @@
-// Orelhinha API, Cloudflare Pages Functions.
+// Orelhinha API, chamada pelo Worker (src/worker.js) para tudo em /api.
 // Rotas:
 //   POST /api/auth/start   {email}         envia um código de 6 dígitos por e-mail
 //   POST /api/auth/verify  {email, code}   troca o código por uma sessão (cookie)
@@ -11,7 +11,7 @@
 //   PUT  /api/doc/:name                    grava o documento
 //   POST /api/ai          {prompt, image?} chama a IA e devolve {text}
 //
-// Bindings esperados (Pages > Settings):
+// Bindings esperados (wrangler.toml e, para segredos, Worker > Settings > Variables and Secrets):
 //   DB                  banco D1
 //   ANTHROPIC_API_KEY   secret opcional; sem ele a IA fica desligada
 //   RESEND_API_KEY      secret opcional; sem ele o login fica desligado e o app funciona só no aparelho
@@ -46,8 +46,7 @@ async function ensureSchema(db) {
   schemaReady = true;
 }
 
-export async function onRequest(ctx) {
-  const { request, env } = ctx;
+export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/?/, '').replace(/\/+$/, '');
   try {
