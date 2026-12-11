@@ -2108,6 +2108,7 @@ input[type=number]{-moz-appearance:textfield;}
 <dialog id="dlg-filtros" aria-labelledby="dlg-f-title">
   <div id="filtros-body"></div>
 </dialog>
+<script src="/orelhinha-cloud.js"></script>
 <script>
 (function(){
 'use strict';
@@ -5022,7 +5023,7 @@ h += '<p class="pf-q">Tipos de livro que você curte</p><div class="gtype" role=
 var rd = active().filter(function(b){ return state.read[b.id]; });
 h += '<label class="pf-l pf-q2">Livro que você leu e adorou<select id="pf-loved"><option value="">Nenhum por enquanto</option>' + rd.map(function(b){ return '<option value="' + esc(b.id) + '"' + (pr.loved === b.id ? ' selected' : '') + '>' + esc(b.t) + '</option>'; }).join('') + '</select></label></section>';
 h += '<h2 class="sec-h out">Meta de leitura</h2>' + goalCard(true);
-h += '<h2 class="sec-h out">Dados e privacidade</h2><section class="card"><p class="pf-line">' + (remoteRef ? 'Seu progresso fica salvo neste navegador e na sua conta.' : 'Seu progresso fica salvo neste navegador.') + '</p><p class="pf-small">As sugestões e a busca de livros usam IA. Para isso, o app envia o que você leu, o que tem em casa, os gêneros que você escolheu, o que você digita na busca e a foto, se você buscar por foto.</p><div class="pf-stack"><button type="button" class="btn" data-act="pf-export">Exportar meus dados</button><button type="button" class="btn danger" data-act="pf-wipe">Apagar meus dados</button></div></section>';
+h += '<h2 class="sec-h out">Dados e privacidade</h2><section class="card"><p class="pf-line">' + (remoteRef ? 'Seu progresso fica salvo neste navegador e na sua conta.' : 'Seu progresso fica salvo neste navegador.') + '</p>' + (window.orelhinhaCloud ? window.orelhinhaCloud.perfilHTML() : '') + '<p class="pf-small">As sugestões e a busca de livros usam IA. Para isso, o app envia o que você leu, o que tem em casa, os gêneros que você escolheu, o que você digita na busca e a foto, se você buscar por foto.</p><div class="pf-stack"><button type="button" class="btn" data-act="pf-export">Exportar meus dados</button><button type="button" class="btn danger" data-act="pf-wipe">Apagar meus dados</button></div></section>';
 h += '<h2 class="sec-h out">Sobre</h2><section class="card"><div class="pf-brand">' + LOGO36 + '<p class="pf-line"><b>Orelhinha</b>, seu cantinho de leitura.</p></div><p class="pf-small">Alguns links levam à Amazon.</p></section></div>';
 host.innerHTML = h;
 }
@@ -5094,6 +5095,8 @@ pfDialog({title: 'Apagar todos os seus dados?', text: 'Livros, leituras, anotaç
 }
 });
 
+/* ponte para a versão hospedada (orelhinha-cloud.js); dentro do Claude não faz nada */
+window.orelhinhaApp = {saveNow: saveNow, toast: toast, renderPerfil: renderPerfil, lsKey: LS_KEY};
 })();
 </script>
 </body>
