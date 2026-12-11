@@ -12,7 +12,7 @@
 //
 // Bindings esperados (Pages > Settings):
 //   DB                  banco D1
-//   ANTHROPIC_API_KEY   secret
+//   ANTHROPIC_API_KEY   secret opcional; sem ele a IA fica desligada
 //   RESEND_API_KEY      secret
 //   EMAIL_FROM          opcional, ex.: "Orelhinha <oi@orelhinha.app>"
 //   AI_MODEL            opcional, padrão claude-haiku-5-5
@@ -65,7 +65,7 @@ export async function onRequest(ctx) {
 
     const user = await currentUser(request, env);
     if (path === 'me' && request.method === 'GET') {
-      return user ? json({ id: user.id, email: user.email }) : json({ error: 'Sem sessão.' }, 401);
+      return user ? json({ id: user.id, email: user.email, ai: aiOn(env) }) : json({ error: 'Sem sessão.' }, 401);
     }
     if (!user) return json({ error: 'Entre na sua conta.' }, 401);
 
@@ -75,7 +75,10 @@ export async function onRequest(ctx) {
       if (request.method === 'GET') return docGet(env, user, docMatch[1]);
       if (request.method === 'PUT') return docPut(request, env, user, docMatch[1]);
     }
-    if (path === 'ai' && request.method === 'POST') return ai(request, env, user);
+    if (path === 'ai' && request.method === 'POST') {
+      if (!aiOn(env)) return json({ error: 'A IA está desligada.' }, 503);
+      return ai(request, env, user);
+    }
 
     return json({ error: 'Rota não encontrada.' }, 404);
   } catch (e) {
@@ -210,6 +213,9 @@ async function docPut(request, env, user, name) {
 }
 
 /* ---------- IA ---------- */
+
+// A IA só liga quando existe a chave (ou no teste local). Sem ela, o app usa os caminhos sem IA.
+function aiOn(env) { return !!env.ANTHROPIC_API_KEY || env.DEV_MODE === '1'; }
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 

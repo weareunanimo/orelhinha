@@ -108,8 +108,8 @@
       if (name === 'user') return Promise.resolve(userMod);
       if (name === 'db') return Promise.resolve(dbMod);
       if (name === 'downloads') return Promise.resolve(downloadsMod);
-      // A IA fica para quem entrou na conta, para o custo ter dono e limite.
-      if (name === 'sample') return me().then(function (m) { return m ? sampleMod : null; });
+      // A IA fica para quem entrou na conta, e só quando o servidor tem a chave ligada.
+      if (name === 'sample') return me().then(function (m) { return m && m.ai ? sampleMod : null; });
       return Promise.resolve(null);
     }
   };

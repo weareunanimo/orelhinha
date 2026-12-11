@@ -18,8 +18,8 @@ O banco D1 `orelhinha` já existe e já tem as tabelas. O `wrangler.toml` liga o
 
 1. **Site:** Workers & Pages, Create, Pages, Connect to Git, repositório `orelhinha`. O nome do projeto precisa ser `orelhinha`. Framework preset None, build command vazio, build output directory `public`.
 2. **Segredos:** no projeto, Settings, Variables and Secrets, tipo Secret, em Production:
-   - `ANTHROPIC_API_KEY`, chave da Anthropic (console.anthropic.com)
    - `RESEND_API_KEY`, chave do Resend (resend.com), para mandar o código por e-mail
+   - `ANTHROPIC_API_KEY`, opcional. Sem ela a IA fica desligada e o app usa os caminhos sem IA (busca na estante, cadastro manual). Com ela, liga sozinha.
 3. Deployments, Retry deployment, para os segredos valerem.
 
 Variáveis opcionais: `EMAIL_FROM` (precisa do domínio verificado no Resend), `AI_MODEL` (padrão `claude-haiku-5-5`), `AI_DAILY_PER_USER` (60), `AI_DAILY_TOTAL` (1500), `EMAIL_DAILY_TOTAL` (90).
