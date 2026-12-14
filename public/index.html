@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orelhinha</title>
 <meta name="theme-color" content="#015D47">
-<script>try{var __t=localStorage.getItem("orelhinha-tema");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("orelhinha-tema");if(__t)document.documentElement.setAttribute("data-theme",__t);var __m=localStorage.getItem("orelhinha-modo")||"light";if(__m==="dark"||(__m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-mode","dark");}catch(e){}</script>
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -1988,6 +1988,26 @@ input[type=number]{-moz-appearance:textfield;}
 html[data-theme="mar"]{--bg:#EEF4F7;--surface:#FBFDFE;--ink:#12263A;--muted:#465A6E;--line:#D3E0E8;--chip:#E1ECF2;--blue:#0B5C8A;--blue-soft:#E1F0F8;--accent:#FFD23F;--gold:#F26B1D;--gold-soft:#FFEEE2;--gold-ink:#9A3B00;--green-soft:#E1F0F8;--green-ink:#08364F;--st-lido:#0B5C8A;--st-lendo:#FFC9A3;--st-lendo-strong:#F26B1D;--st-pausa:#FFD23F;--st-nao:#D3E0E8;--st-lendo-soft:#FFE3CF;--st-lendo-ink:#9A3B00;--st-pausa-ink:#6B5400;--line-strong:#B7C9D4;--bg2:#E4EDF2;--gold-2:#FF8A45;--blue-2:#3F82AB;}
 html[data-theme="terra"]{--bg:#F5EDE6;--surface:#FFFAF5;--ink:#2B1B12;--muted:#5E4B3F;--line:#E4D5C8;--chip:#EDE0D3;--blue:#8A3B12;--blue-soft:#F7E6DA;--accent:#F2C14E;--gold:#C2410C;--gold-soft:#FBE9DD;--gold-ink:#7C2D08;--green-soft:#F7E6DA;--green-ink:#4A1F08;--st-lido:#8A3B12;--st-lendo:#F6C7A5;--st-lendo-strong:#C2410C;--st-pausa:#F2C14E;--st-nao:#E4D5C8;--st-lendo-soft:#F9DCC6;--st-lendo-ink:#7C2D08;--st-pausa-ink:#6B4A00;--line-strong:#CDB8A6;--bg2:#EFE3D8;--gold-2:#DD5A1C;--blue-2:#A85A33;}
 html[data-theme="grafite"]{--bg:#F1F1EE;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#505050;--line:#DDDDD8;--chip:#E8E8E4;--blue:#262626;--blue-soft:#E8E8E4;--accent:#FFE14D;--gold:#D9480F;--gold-soft:#FDEBE2;--gold-ink:#8F2F05;--green-soft:#E8E8E4;--green-ink:#141414;--st-lido:#262626;--st-lendo:#F9C4A8;--st-lendo-strong:#D9480F;--st-pausa:#FFE14D;--st-nao:#DDDDD8;--st-lendo-soft:#FCDCCB;--st-lendo-ink:#8F2F05;--st-pausa-ink:#5E5200;--line-strong:#BDBDB6;--bg2:#E9E9E5;--gold-2:#EC6A2D;--blue-2:#555555;}
+
+/* modo escuro */
+html[data-mode="dark"]{--bg:#101714;--surface:#18221E;--ink:#F4EFE4;--muted:#B4BDB6;--line:#2C3A35;--chip:#243029;--blue:#138061;--blue-soft:#1B3A30;--accent:#E0F354;--gold:#FF6A24;--gold-soft:#3A2418;--gold-ink:#FFB08A;--green-soft:#1B3A30;--green-ink:#BFEBDA;--danger:#FF8A80;--st-lido:#138061;--st-lendo:#8A4A2B;--st-lendo-strong:#FF6A24;--st-pausa:#E0F354;--st-nao:#2C3A35;--st-lendo-soft:#3A2418;--st-lendo-ink:#FFB08A;--st-pausa-ink:#E0F354;--line-strong:#41524B;--bg2:#1D2924;--gold-2:#FF7F45;--blue-2:#2FA37F;color-scheme:dark;}
+html[data-theme="mar"][data-mode="dark"]{--bg:#0E1720;--surface:#16222D;--ink:#EAF2F8;--muted:#A9BAC8;--line:#2A3B4A;--chip:#213140;--blue:#1A7BB0;--blue-soft:#17344A;--accent:#FFD23F;--gold:#FF7A2E;--gold-soft:#3A2616;--gold-ink:#FFB98A;--green-soft:#17344A;--green-ink:#BFE3F5;--danger:#FF8A80;--st-lido:#1A7BB0;--st-lendo:#8A4F2B;--st-lendo-strong:#FF7A2E;--st-pausa:#FFD23F;--st-nao:#2A3B4A;--st-lendo-soft:#3A2616;--st-lendo-ink:#FFB98A;--st-pausa-ink:#FFD23F;--line-strong:#3C5266;--bg2:#1B2A37;--gold-2:#FF9150;--blue-2:#4C9CC9;color-scheme:dark;}
+html[data-theme="terra"][data-mode="dark"]{--bg:#1A130E;--surface:#251B14;--ink:#F6ECE2;--muted:#C0AFA1;--line:#3B2D23;--chip:#32261D;--blue:#B4501C;--blue-soft:#3F2819;--accent:#F2C14E;--gold:#E5611F;--gold-soft:#3F2516;--gold-ink:#FFB690;--green-soft:#3F2819;--green-ink:#F5D5BF;--danger:#FF8A80;--st-lido:#B4501C;--st-lendo:#8A4A24;--st-lendo-strong:#E5611F;--st-pausa:#F2C14E;--st-nao:#3B2D23;--st-lendo-soft:#3F2516;--st-lendo-ink:#FFB690;--st-pausa-ink:#F2C14E;--line-strong:#54402F;--bg2:#2C2018;--gold-2:#F07A3C;--blue-2:#D0723F;color-scheme:dark;}
+html[data-theme="grafite"][data-mode="dark"]{--bg:#121212;--surface:#1C1C1C;--ink:#F2F2F0;--muted:#B0B0AA;--line:#333330;--chip:#2A2A27;--blue:#5A5A5A;--blue-soft:#2A2A27;--accent:#FFE14D;--gold:#F2611F;--gold-soft:#3A2417;--gold-ink:#FFB08A;--green-soft:#2A2A27;--green-ink:#E8E8E4;--danger:#FF8A80;--st-lido:#5A5A5A;--st-lendo:#8A4A2B;--st-lendo-strong:#F2611F;--st-pausa:#FFE14D;--st-nao:#333330;--st-lendo-soft:#3A2417;--st-lendo-ink:#FFB08A;--st-pausa-ink:#FFE14D;--line-strong:#4A4A46;--bg2:#242422;--gold-2:#FF7A3D;--blue-2:#8A8A84;color-scheme:dark;}
+html[data-mode="dark"] .chip[aria-pressed="true"],html[data-mode="dark"] .pace-acc summary,html[data-mode="dark"] .nfeat.banner .sg-dice,html[data-mode="dark"] .nfeat.sug .sg-dice,html[data-mode="dark"] .bs-seg button[aria-pressed="true"],html[data-mode="dark"] .pace-arr,html[data-mode="dark"] .bk-act .btn[aria-pressed="true"],html[data-mode="dark"] .sugc .sact .btn[aria-pressed="true"],html[data-mode="dark"] .sugc.added .sact .btn,html[data-mode="dark"] .chip.rm{color:var(--bg);}
+html[data-mode="dark"] .pf-prefs .chip[aria-pressed="true"]{color:var(--green-ink);}
+html[data-mode="dark"] select,html[data-mode="dark"] .tb select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");}
+html[data-mode="dark"] .linkbtn,html[data-mode="dark"] .back,html[data-mode="dark"] .bk-more summary,html[data-mode="dark"] .phist .lnk{color:var(--accent);}
+html[data-mode="dark"] .item.lido{background:var(--bg2);}
+html[data-mode="dark"] .tab[aria-current="page"],html[data-mode="dark"] .btn.accent{color:var(--bg);}
+html[data-mode="dark"] ::placeholder{color:var(--muted);}
+html[data-mode="dark"] .tabs{background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 8px 28px rgba(0,0,0,.45);}
+html[data-mode="dark"] input[type=text],html[data-mode="dark"] input[type=number],html[data-mode="dark"] input[type=search],html[data-mode="dark"] input[type=date],html[data-mode="dark"] input[type=email],html[data-mode="dark"] input[type=tel],html[data-mode="dark"] select,html[data-mode="dark"] textarea{background:var(--surface);color:var(--ink);}
+html[data-mode="dark"] .progress .pg-btn{background:var(--surface);}
+html[data-mode="dark"] .toast{background:var(--ink);color:var(--bg);}
+html[data-mode="dark"] .toast button{color:var(--blue);}
+html[data-mode="dark"] .item,html[data-mode="dark"] .card{box-shadow:none;}
+.mdl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
 </style>
 </head>
 <body>
@@ -5028,12 +5048,25 @@ return '<form class="pf-form" id="pf-form" novalidate>' +
 '<div class="gact pf-act pf-w6"><button type="button" class="btn primary" data-act="pf-save">Salvar dados</button><button type="button" class="btn tert" data-act="pf-cancel">Cancelar</button></div></form>';
 }
 var THEMES = [{id:'', n:'Orelhinha', c:['#015D47','#FD550A','#E0F354'], meta:'#015D47'}, {id:'mar', n:'Mar', c:['#0B5C8A','#F26B1D','#FFD23F'], meta:'#0B5C8A'}, {id:'terra', n:'Terra', c:['#8A3B12','#C2410C','#F2C14E'], meta:'#8A3B12'}, {id:'grafite', n:'Grafite', c:['#262626','#D9480F','#FFE14D'], meta:'#262626'}];
+function curMode(){ try{ return localStorage.getItem('orelhinha-modo') || 'light'; }catch(e){ return 'light'; } }
+function isDark(){ var m = curMode(); return m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+function applyMeta(){
+var t = THEMES.filter(function(x){ return x.id === curTheme(); })[0] || THEMES[0];
+var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', isDark() ? getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#101714' : t.meta);
+}
+function applyMode(){ if(isDark()) document.documentElement.setAttribute('data-mode', 'dark'); else document.documentElement.removeAttribute('data-mode'); applyMeta(); }
+function setMode(v){
+try{ localStorage.setItem('orelhinha-modo', v); }catch(e){}
+applyMode(); renderPerfil(); renderAll();
+toast(v === 'dark' ? 'Modo escuro ligado.' : v === 'auto' ? 'Modo automático ligado. Segue o seu aparelho.' : 'Modo claro ligado.');
+}
+try{ if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if(curMode() === 'auto') applyMode(); }); }catch(e){}
 function curTheme(){ return document.documentElement.getAttribute('data-theme') || ''; }
 function setTheme(id){
 var t = THEMES.filter(function(x){ return x.id === id; })[0] || THEMES[0];
 if(t.id) document.documentElement.setAttribute('data-theme', t.id); else document.documentElement.removeAttribute('data-theme');
 try{ if(t.id) localStorage.setItem('orelhinha-tema', t.id); else localStorage.removeItem('orelhinha-tema'); }catch(e){}
-var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t.meta);
+applyMeta();
 renderPerfil(); renderAll();
 toast('Tema ' + t.n + ' aplicado.');
 }
@@ -5048,7 +5081,7 @@ h += '<p class="pf-q">Tipos de livro que você curte</p><div class="gtype" role=
 var rd = active().filter(function(b){ return state.read[b.id]; });
 h += '<label class="pf-l pf-q2">Livro que você leu e adorou<select id="pf-loved"><option value="">Nenhum por enquanto</option>' + rd.map(function(b){ return '<option value="' + esc(b.id) + '"' + (pr.loved === b.id ? ' selected' : '') + '>' + esc(b.t) + '</option>'; }).join('') + '</select></label></section>';
 h += '<h2 class="sec-h out">Meta de leitura</h2>' + goalCard(true);
-h += '<h2 class="sec-h out">Tema</h2><section class="card"><p class="pf-q">Escolha as cores do app</p><div class="thm" role="group" aria-label="Tema">' + THEMES.map(function(t){ return '<button type="button" class="thm-b" data-act="pf-theme" data-v="' + t.id + '" aria-pressed="' + (curTheme() === t.id) + '"><span class="thm-sw" aria-hidden="true"><i style="background:' + t.c[0] + '"></i><i style="background:' + t.c[1] + '"></i><i style="background:' + t.c[2] + '"></i></span>' + esc(t.n) + '</button>'; }).join('') + '</div></section>';
+h += '<h2 class="sec-h out">Tema</h2><section class="card"><p class="pf-q">Aparência</p><div class="mdl" role="group" aria-label="Aparência">' + [['light', 'Claro'], ['dark', 'Escuro'], ['auto', 'Automático']].map(function(x){ return '<button type="button" class="chip" data-act="pf-mode" data-v="' + x[0] + '" aria-pressed="' + (curMode() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="pf-q">Cores</p><div class="thm" role="group" aria-label="Tema">' + THEMES.map(function(t){ return '<button type="button" class="thm-b" data-act="pf-theme" data-v="' + t.id + '" aria-pressed="' + (curTheme() === t.id) + '"><span class="thm-sw" aria-hidden="true"><i style="background:' + t.c[0] + '"></i><i style="background:' + t.c[1] + '"></i><i style="background:' + t.c[2] + '"></i></span>' + esc(t.n) + '</button>'; }).join('') + '</div></section>';
 h += '<h2 class="sec-h out">Dados e privacidade</h2><section class="card"><p class="pf-line">' + (remoteRef ? 'Seu progresso fica salvo neste navegador e na sua conta.' : 'Seu progresso fica salvo neste navegador.') + '</p>' + (window.orelhinhaCloud ? window.orelhinhaCloud.perfilHTML() : '') + '<p class="pf-small">As sugestões e a busca de livros usam IA. Para isso, o app envia o que você leu, o que tem em casa, os gêneros que você escolheu, o que você digita na busca e a foto, se você buscar por foto.</p><div class="pf-stack"><button type="button" class="btn" data-act="pf-export">Exportar meus dados</button><button type="button" class="btn danger" data-act="pf-wipe">Apagar meus dados</button></div></section>';
 h += '<h2 class="sec-h out">Sobre</h2><section class="card"><div class="pf-brand">' + LOGO36 + '<p class="pf-line"><b>Orelhinha</b>, seu cantinho de leitura.</p></div><p class="pf-small">Alguns links levam à Amazon.</p></section></div>';
 host.innerHTML = h;
@@ -5108,6 +5141,7 @@ var sv = snapshot(); if(!state.profile) state.profile = {};
 state.profile.name = nm; state.profile.email = em;
 pfMsg = ''; closePfe(); commit(); toast('Dados salvos.', sv);
 }
+else if(act === 'pf-mode'){ setMode(el.getAttribute('data-v')); }
 else if(act === 'pf-theme'){ setTheme(el.getAttribute('data-v')); }
 else if(act === 'pf-freq'){ var s2 = snapshot(); if(!state.profile) state.profile = {}; if(!state.profile.prefs) state.profile.prefs = {}; state.profile.prefs.freq = el.getAttribute('data-v'); commit(); toast('Preferências salvas.', s2); }
 else if(act === 'pf-gen'){ var s3 = snapshot(); if(!state.profile) state.profile = {}; if(!state.profile.prefs) state.profile.prefs = {}; var gs = state.profile.prefs.genres || [], gv = el.getAttribute('data-v'), gi = gs.indexOf(gv); if(gi >= 0) gs.splice(gi, 1); else gs.push(gv); state.profile.prefs.genres = gs; commit(); toast('Preferências salvas.', s3); }
