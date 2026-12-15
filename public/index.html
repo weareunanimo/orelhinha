@@ -2009,6 +2009,17 @@ html[data-mode="dark"] .toast{background:var(--ink);color:var(--bg);}
 html[data-mode="dark"] .toast button{color:var(--blue);}
 html[data-mode="dark"] .item,html[data-mode="dark"] .card{box-shadow:none;}
 .mdl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+
+.empty-state.nores{grid-column:1/-1;padding:40px 16px;}
+.nr-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--muted);}
+.nr-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.empty-state.nores h2{margin:0;font-size:20px;}
+.empty-state.nores p{margin:8px auto 18px;}
+.nr-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.nr-act .btn{margin:0;}
+.cnt-t{min-width:0;}
+.countrow #fab{flex:none;white-space:nowrap;}
+.countrow .cl{flex:1 1 auto;}
 </style>
 </head>
 <body>
@@ -2466,6 +2477,8 @@ function updateFiltroUI(){
   $('btn-filtros').setAttribute('aria-label', 'Filtros, ' + tot + (tot === 1 ? ' livro' : ' livros') + (n ? ', ' + n + (n === 1 ? ' filtro ativo' : ' filtros ativos') : ''));
 }
 function limparFiltros(){ F = {tags:[], size:'todos', nota:0, origem:'todos', partes:false, autores:[], acervo:'todos'}; filtro = 'todos'; }
+function baseFiltro(){ return books().filter(function(b){ return naAba(b) && status(b.id) !== 'descartado'; }); }
+function opts(list, pairs, cur, test){ return pairs.filter(function(o){ return cur === o[0] || list.some(function(b){ return test(b, o[0]); }); }); }
 function fchip(g, v, label, on){ return '<button class="chip" type="button" data-fg="' + g + '" data-fv="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>'; }
 function fgroup(title, hint, chips){
   return '<section class="fgroup"><h3>' + esc(title) + '</h3>' + (hint ? '<p class="fhint">' + esc(hint) + '</p>' : '') + '<div class="fchips" role="group" aria-label="' + esc(title) + '">' + chips + '</div></section>';
@@ -2510,18 +2523,25 @@ function renderFiltros(){
     }).join('') + '</ul></section>';
   }
   h += fgroup('Ordenar por', '', [['curtos','Menos páginas'],['longos','Mais páginas'],['ranking','Mais bem avaliados'],['titulo','Título A a Z']].map(function(o){ return fchip('ordem', o[0], o[1], ordem === o[0]); }).join(''));
-  if(aba === 'tenho') h += fgroup('Situação', '', [['fila','Na fila'],['para-ler','Para ler'],['lendo','Lendo'],['parou','Parei de ler'],['lido','Lidos']].map(function(o){ return fchip('status', o[0], o[1] + ' ' + cnt[o[0]], filtro === o[0]); }).join(''));
+  var base = baseFiltro();
+  var stO = [['fila','Na fila'],['para-ler','Para ler'],['lendo','Lendo'],['parou','Parei de ler'],['lido','Lidos']].filter(function(o){ return cnt[o[0]] || filtro === o[0]; });
+  if(aba === 'tenho' && stO.length) h += fgroup('Situação', '', stO.map(function(o){ return fchip('status', o[0], o[1], filtro === o[0]); }).join(''));
   var tc = {}; books().filter(naAba).forEach(function(b){ (CAT[b.id] || []).forEach(function(t){ tc[t] = (tc[t] || 0) + 1; }); });
   var tl = TAGS.filter(function(t){ return tc[t] || F.tags.indexOf(t) !== -1; }).sort(function(x, y){ return x.localeCompare(y, 'pt-BR'); });
-  if(tl.length) h += fgroup('Tipo de livro', 'Mostra livros de qualquer um dos tipos marcados.', tl.map(function(t){ return fchip('tag', t, t + ' (' + (tc[t] || 0) + ')', F.tags.indexOf(t) !== -1); }).join(''));
-  h += fgroup('Tamanho', '', [['curto','Curtos, até 200 páginas'],['medio','Médios, 200 a 350'],['longo','Longos, mais de 350']].map(function(o){ return fchip('size', o[0], o[1], F.size === o[0]); }).join(''));
-  h += fgroup('Nota dos leitores', 'Livros sem nota ficam de fora quando há nota mínima.', [[4,'4,0 ou mais'],[4.2,'4,2 ou mais'],[4.4,'4,4 ou mais']].map(function(o){ return fchip('nota', String(o[0]), o[1], F.nota === o[0]); }).join(''));
-  h += fgroup('Origem', '', [['br','Brasil'],['int','Outros países']].map(function(o){ return fchip('origem', o[0], o[1], F.origem === o[0]); }).join(''));
-  if(aba === 'tenho') h += fgroup('Acervo', 'Livros que você marcou como seus.', [['fisico','Acervo físico'],['digital','Acervo digital']].map(function(o){ return fchip('acervo', o[0], o[1], F.acervo === o[0]); }).join(''));
+  if(tl.length) h += fgroup('Tipo de livro', 'Mostra livros de qualquer um dos tipos marcados.', tl.map(function(t){ return fchip('tag', t, t, F.tags.indexOf(t) !== -1); }).join(''));
+  var szO = opts(base, [['curto','Curtos, até 200 páginas'],['medio','Médios, 200 a 350'],['longo','Longos, mais de 350']], F.size, function(b, v){ return sizeOf(b.p) === v; });
+  if(szO.length) h += fgroup('Tamanho', '', szO.map(function(o){ return fchip('size', o[0], o[1], F.size === o[0]); }).join(''));
+  var ntO = opts(base, [[4,'4,0 ou mais'],[4.2,'4,2 ou mais'],[4.4,'4,4 ou mais']], F.nota, function(b, v){ return b.r != null && b.r >= v; });
+  if(ntO.length) h += fgroup('Nota dos leitores', 'Livros sem nota ficam de fora quando há nota mínima.', ntO.map(function(o){ return fchip('nota', String(o[0]), o[1], F.nota === o[0]); }).join(''));
+  var orO = opts(base, [['br','Brasil'],['int','Outros países']], F.origem, function(b, v){ return v === 'br' ? b.c === 'Brasil' : !!b.c && b.c !== 'Brasil'; });
+  if(orO.length) h += fgroup('Origem', '', orO.map(function(o){ return fchip('origem', o[0], o[1], F.origem === o[0]); }).join(''));
+  var acO = opts(base, [['fisico','Acervo físico'],['digital','Acervo digital']], F.acervo, function(b, v){ return v === 'fisico' ? !!state.owned[b.id] : !!state.digital[b.id]; });
+  if(aba === 'tenho' && acO.length) h += fgroup('Acervo', 'Livros que você marcou como seus.', acO.map(function(o){ return fchip('acervo', o[0], o[1], F.acervo === o[0]); }).join(''));
   var ac = {}; books().filter(naAba).forEach(function(b){ if(b.a) ac[b.a] = (ac[b.a] || 0) + 1; });
   var al = Object.keys(ac).sort(function(x, y){ return (ac[y] - ac[x]) || x.localeCompare(y, 'pt-BR'); });
-  h += fgroup('Autor', 'Mostra livros de qualquer um dos autores marcados.', al.map(function(x){ return fchip('autor', x, x + ' ' + ac[x], F.autores.indexOf(x) !== -1); }).join(''));
-  h += fgroup('Leitura', '', fchip('partes', 'on', 'Dá para ler por partes', F.partes));
+  F.autores.forEach(function(x){ if(al.indexOf(x) === -1) al.push(x); });
+  if(al.length) h += fgroup('Autor', 'Mostra livros de qualquer um dos autores marcados.', al.map(function(x){ return fchip('autor', x, x, F.autores.indexOf(x) !== -1); }).join(''));
+  if(F.partes || base.some(function(b){ return PARTS[b.id]; })) h += fgroup('Leitura', '', fchip('partes', 'on', 'Dá para ler por partes', F.partes));
   h += '</div><div class="fp-foot">' + (filtrosAtivos() ? '<button type="button" class="btn tert" data-fact="limpar">Limpar filtros</button>' : '') +
     '<button type="button" class="btn primary" data-fact="fechar">Ver ' + nv + (nv === 1 ? ' livro' : ' livros') + '</button></div>';
   body.innerHTML = h;
@@ -3617,14 +3637,17 @@ function renderList(){
 var list = visibleBooks(), host = $('lista'), rk = ranks();
 syncLay();
 var cnt = list.length + (list.length === 1 ? ' livro' : ' livros');
-if(aba === 'tenho'){ var nF = active().filter(function(b){ return state.owned[b.id]; }).length, nD = active().filter(function(b){ return state.digital[b.id]; }).length; cnt = 'Físico <b>' + nF + '</b> · Digital <b>' + nD + '</b>' + ((termo || filtrosAtivos() || filtro !== 'todos') ? ' · ' + cnt : ''); }
+if(aba === 'tenho'){ var nF = list.filter(function(b){ return state.owned[b.id]; }).length, nD = list.filter(function(b){ return state.digital[b.id]; }).length; cnt = '<span class="cnt-t">Físico <b>' + nF + '</b> · Digital <b>' + nD + '</b> · <b>' + list.length + '</b>' + (list.length === 1 ? ' livro' : ' livros') + '</span>'; }
 var tipT = aba === 'tenho' ? 'O que está com você' : 'O que você quer ler', tipD = aba === 'tenho' ? 'Livros em papel ou digitais que já são seus.' : 'Livros que você ainda não tem. Ao marcar que comprou, o livro vai para a estante.';
 $('count').innerHTML = '<span class="tagwrap cnt">' + cnt + '<button type="button" class="tinfo" data-act="info" aria-label="' + tipT + '">' + ICON_INFO + '</button><span class="rdates tip" role="note"><span><b>' + tipT + '</b><br>' + tipD + '</span><button type="button" class="tclose" data-act="info-close" aria-label="Fechar">×</button></span></span>';
   updateFiltroUI();
 if(effLay() === 'estante'){ host.innerHTML = shelfHTML(list); fitSpines(); return; }
 if(!list.length){
 var msg = filtro === 'descartado' ? 'Você ainda não descartou nenhum livro.' : (aba === 'lista' && !termo && !filtrosAtivos() ? 'Nada na lista. Livros que você quer ler e ainda não tem aparecem aqui.' : (aba === 'tenho' && !termo && !filtrosAtivos() ? 'Sua estante está vazia. Quando você marcar que comprou um livro, ele aparece aqui.' : 'Nenhum livro encontrado. Limpe a busca ou troque o filtro.'));
-host.innerHTML = '<li class="empty-state"><p>' + msg + '</p></li>';
+var busca = termo.trim() || filtrosAtivos();
+host.innerHTML = busca && filtro !== 'descartado'
+  ? '<li class="empty-state nores"><div class="nr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></svg></div><h2>Nenhum livro encontrado</h2><p>' + (termo.trim() ? 'Nada combina com “' + esc(termo.trim()) + '”' + (filtrosAtivos() ? ' com esses filtros.' : '.') + ' Tente outra palavra.' : 'Nenhum livro passa por esses filtros. Tire algum para ver mais.') + '</p><div class="nr-act">' + (termo.trim() ? '<button type="button" class="btn" data-act="nr-busca">Limpar busca</button>' : '') + (filtrosAtivos() ? '<button type="button" class="btn" data-act="nr-filtros">Limpar filtros</button>' : '') + '</div></li>'
+  : '<li class="empty-state"><p>' + msg + '</p></li>';
 return;
 }
 var itemHTML = function(b){
@@ -4622,6 +4645,8 @@ if(el.getAttribute('data-act') === 'info-close'){ closeInfo(); return; }
 var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
 if(act === 'abrir'){ if(el.classList.contains('lcard') && e.target.closest('.progress, input, select, textarea, a, button')) return; openBook(id); }
 else if(act === 'voltar') go(backTo);
+else if(act === 'nr-busca'){ termo = ''; var bi = $('busca'); if(bi) bi.value = ''; renderList(); renderCarousel(); toast('Busca limpa.'); }
+else if(act === 'nr-filtros'){ limparFiltros(); appliedSnap = []; renderList(); if($('filtros-body')) renderFiltros(); toast('Filtros limpos.'); }
 else if(act === 'comecar') startReading(state.focus);
 else if(act === 'rev-next'){ revOff++; renderLendo(); }
 else if(act === 'fix-edit'){ fixEdit = state.focus; renderLivro(); var fa = $('fix-a'); if(fa) fa.focus(); }
