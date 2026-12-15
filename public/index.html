@@ -671,7 +671,7 @@ body{padding-left:248px;}
 .app{max-width:1280px;padding:0 48px 72px;}
 .tabs{top:0;right:auto;bottom:0;width:248px;border-top:0;border-right:1.5px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;}
 .tabs .in{max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;}
-.tabs .in::before{content:'orelhinha';display:flex;align-items:center;min-height:36px;margin:4px 14px 22px;padding-left:46px;background:url("data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23FD550A%22/%3E%3Cpath d=%22M16 29 L18.5 11 L28.5 22 Z%22 fill=%22%231C1A22%22/%3E%3Cpath d=%22M35.5 22 L45.5 11 L48 29 Z%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2232%22 cy=%2231%22 rx=%2217%22 ry=%2213%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2225.5%22 cy=%2229.5%22 rx=%223.4%22 ry=%223.9%22 fill=%22%23E0F354%22/%3E%3Cellipse cx=%2238.5%22 cy=%2229.5%22 rx=%223.4%22 ry=%223.9%22 fill=%22%23E0F354%22/%3E%3Cellipse cx=%2225.5%22 cy=%2231.2%22 rx=%221.6%22 ry=%222%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2238.5%22 cy=%2231.2%22 rx=%221.6%22 ry=%222%22 fill=%22%231C1A22%22/%3E%3Cpath d=%22M7 39 Q19.5 34.5 32 39.5 Q44.5 34.5 57 39 L57 54 Q44.5 49.5 32 54.5 Q19.5 49.5 7 54 Z%22 fill=%22%23FFFBF4%22/%3E%3Cpath d=%22M32 39.5 L32 54.5%22 stroke=%22%23CDBFAA%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M47.5 35.9 Q53.5 36.9 57 39 L57 47.5 Z%22 fill=%22%23E0F354%22/%3E%3Cpath d=%22M47.5 35.9 L57 47.5%22 stroke=%22%239DAE12%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") no-repeat left center/36px 36px;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1;}
+.brandlogo{border:0;background-color:transparent;color:var(--ink);font-family:var(--sans);cursor:pointer;text-align:left;border-radius:12px;display:flex;align-items:center;min-height:36px;margin:4px 14px 22px;padding-left:46px;background:url("data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23FD550A%22/%3E%3Cpath d=%22M16 29 L18.5 11 L28.5 22 Z%22 fill=%22%231C1A22%22/%3E%3Cpath d=%22M35.5 22 L45.5 11 L48 29 Z%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2232%22 cy=%2231%22 rx=%2217%22 ry=%2213%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2225.5%22 cy=%2229.5%22 rx=%223.4%22 ry=%223.9%22 fill=%22%23E0F354%22/%3E%3Cellipse cx=%2238.5%22 cy=%2229.5%22 rx=%223.4%22 ry=%223.9%22 fill=%22%23E0F354%22/%3E%3Cellipse cx=%2225.5%22 cy=%2231.2%22 rx=%221.6%22 ry=%222%22 fill=%22%231C1A22%22/%3E%3Cellipse cx=%2238.5%22 cy=%2231.2%22 rx=%221.6%22 ry=%222%22 fill=%22%231C1A22%22/%3E%3Cpath d=%22M7 39 Q19.5 34.5 32 39.5 Q44.5 34.5 57 39 L57 54 Q44.5 49.5 32 54.5 Q19.5 49.5 7 54 Z%22 fill=%22%23FFFBF4%22/%3E%3Cpath d=%22M32 39.5 L32 54.5%22 stroke=%22%23CDBFAA%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M47.5 35.9 Q53.5 36.9 57 39 L57 47.5 Z%22 fill=%22%23E0F354%22/%3E%3Cpath d=%22M47.5 35.9 L57 47.5%22 stroke=%22%239DAE12%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") no-repeat left center/36px 36px;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1;}
 .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;font-size:16px;}
 .tab:hover{background:var(--chip);}
 .tab svg{width:22px;height:22px;flex:none;}
@@ -2020,6 +2020,9 @@ html[data-mode="dark"] .item,html[data-mode="dark"] .card{box-shadow:none;}
 .cnt-t{min-width:0;}
 .countrow #fab{flex:none;white-space:nowrap;}
 .countrow .cl{flex:1 1 auto;}
+
+@media (max-width:1023px){.brandlogo{display:none !important;}}
+.brandlogo:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -2057,6 +2060,7 @@ html[data-mode="dark"] .item,html[data-mode="dark"] .card{box-shadow:none;}
 </div>
 <nav class="tabs" aria-label="Navegação principal">
 <div class="in">
+<button type="button" class="brandlogo" data-go="lendo" aria-label="Orelhinha, ir para Hoje">orelhinha</button>
 <button class="tab" data-go="lendo" aria-current="false" id="tab-hoje">
 <svg id="tab-hoje-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
 <span>Hoje</span>
