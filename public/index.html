@@ -2462,7 +2462,8 @@ function sizeOf(p){ return p <= 200 ? 'curto' : (p <= 350 ? 'medio' : 'longo'); 
 function passaFiltros(b){
   if(F.tags.length){ var t = CAT[b.id] || []; if(!F.tags.some(function(x){ return t.indexOf(x) !== -1; })) return false; }
   if(F.size !== 'todos' && sizeOf(b.p) !== F.size) return false;
-  if(F.nota && !(b.r != null && b.r >= F.nota)) return false;
+  if(F.nota === -1 && b.r != null) return false;
+  if(F.nota > 0 && !(b.r != null && b.r >= F.nota)) return false;
   if(F.origem === 'br' && b.c !== 'Brasil') return false;
   if(F.origem === 'int' && (!b.c || b.c === 'Brasil')) return false;
   if(F.partes && !PARTS[b.id]) return false;
@@ -2491,7 +2492,7 @@ function appliedList(){
   if(filtro !== 'todos') a.push({g:'status', v:'todos', l:STATUS_L[filtro] || filtro});
   F.tags.forEach(function(t){ a.push({g:'tag', v:t, l:t}); });
   if(F.size !== 'todos') a.push({g:'size', v:'todos', l:SIZE_L[F.size]});
-  if(F.nota) a.push({g:'nota', v:'0', l:'Nota ' + String(F.nota).replace('.', ',') + ' ou mais'});
+  if(F.nota) a.push({g:'nota', v:'0', l:F.nota === -1 ? 'Sem nota' : 'Nota ' + String(F.nota).replace('.', ',') + ' ou mais'});
   if(F.origem !== 'todos') a.push({g:'origem', v:'todos', l:F.origem === 'br' ? 'Brasil' : 'Outros países'});
   if(F.partes) a.push({g:'partes', v:'', l:'Dá para ler por partes'});
   F.autores.forEach(function(x){ a.push({g:'autor', v:x, l:x}); });
@@ -2531,8 +2532,8 @@ function renderFiltros(){
   if(tl.length) h += fgroup('Tipo de livro', 'Mostra livros de qualquer um dos tipos marcados.', tl.map(function(t){ return fchip('tag', t, t, F.tags.indexOf(t) !== -1); }).join(''));
   var szO = opts(base, [['curto','Curtos, até 200 páginas'],['medio','Médios, 200 a 350'],['longo','Longos, mais de 350']], F.size, function(b, v){ return sizeOf(b.p) === v; });
   if(szO.length) h += fgroup('Tamanho', '', szO.map(function(o){ return fchip('size', o[0], o[1], F.size === o[0]); }).join(''));
-  var ntO = opts(base, [[4,'4,0 ou mais'],[4.2,'4,2 ou mais'],[4.4,'4,4 ou mais']], F.nota, function(b, v){ return b.r != null && b.r >= v; });
-  if(ntO.length) h += fgroup('Nota dos leitores', 'Livros sem nota ficam de fora quando há nota mínima.', ntO.map(function(o){ return fchip('nota', String(o[0]), o[1], F.nota === o[0]); }).join(''));
+  var ntO = opts(base, [[4,'4,0 ou mais'],[4.2,'4,2 ou mais'],[4.4,'4,4 ou mais'],[-1,'Sem nota']], F.nota, function(b, v){ return v === -1 ? b.r == null : b.r != null && b.r >= v; });
+  if(ntO.length) h += fgroup('Nota dos leitores', '', ntO.map(function(o){ return fchip('nota', String(o[0]), o[1], F.nota === o[0]); }).join(''));
   var orO = opts(base, [['br','Brasil'],['int','Outros países']], F.origem, function(b, v){ return v === 'br' ? b.c === 'Brasil' : !!b.c && b.c !== 'Brasil'; });
   if(orO.length) h += fgroup('Origem', '', orO.map(function(o){ return fchip('origem', o[0], o[1], F.origem === o[0]); }).join(''));
   var acO = opts(base, [['fisico','Acervo físico'],['digital','Acervo digital']], F.acervo, function(b, v){ return v === 'fisico' ? !!state.owned[b.id] : !!state.digital[b.id]; });
