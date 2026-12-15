@@ -2511,7 +2511,9 @@ function renderFiltros(){
   }
   h += fgroup('Ordenar por', '', [['curtos','Menos páginas'],['longos','Mais páginas'],['ranking','Mais bem avaliados'],['titulo','Título A a Z']].map(function(o){ return fchip('ordem', o[0], o[1], ordem === o[0]); }).join(''));
   if(aba === 'tenho') h += fgroup('Situação', '', [['fila','Na fila'],['para-ler','Para ler'],['lendo','Lendo'],['parou','Parei de ler'],['lido','Lidos']].map(function(o){ return fchip('status', o[0], o[1] + ' ' + cnt[o[0]], filtro === o[0]); }).join(''));
-  h += fgroup('Tipo de livro', 'Mostra livros de qualquer um dos tipos marcados.', TAGS.map(function(t){ return fchip('tag', t, t, F.tags.indexOf(t) !== -1); }).join(''));
+  var tc = {}; books().filter(naAba).forEach(function(b){ (CAT[b.id] || []).forEach(function(t){ tc[t] = (tc[t] || 0) + 1; }); });
+  var tl = TAGS.filter(function(t){ return tc[t] || F.tags.indexOf(t) !== -1; }).sort(function(x, y){ return x.localeCompare(y, 'pt-BR'); });
+  if(tl.length) h += fgroup('Tipo de livro', 'Mostra livros de qualquer um dos tipos marcados.', tl.map(function(t){ return fchip('tag', t, t + ' (' + (tc[t] || 0) + ')', F.tags.indexOf(t) !== -1); }).join(''));
   h += fgroup('Tamanho', '', [['curto','Curtos, até 200 páginas'],['medio','Médios, 200 a 350'],['longo','Longos, mais de 350']].map(function(o){ return fchip('size', o[0], o[1], F.size === o[0]); }).join(''));
   h += fgroup('Nota dos leitores', 'Livros sem nota ficam de fora quando há nota mínima.', [[4,'4,0 ou mais'],[4.2,'4,2 ou mais'],[4.4,'4,4 ou mais']].map(function(o){ return fchip('nota', String(o[0]), o[1], F.nota === o[0]); }).join(''));
   h += fgroup('Origem', '', [['br','Brasil'],['int','Outros países']].map(function(o){ return fchip('origem', o[0], o[1], F.origem === o[0]); }).join(''));
