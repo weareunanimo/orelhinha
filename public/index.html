@@ -3217,7 +3217,37 @@ renderAll();
 if(view === 'resumo') jumpCat();
 var y = view === 'livro' ? 0 : (scrolls[view] || 0);
 requestAnimationFrame(function(){ window.scrollTo(0, y); });
+writeRoute();
 }
+/* rotas: cada tela tem endereço próprio e sobrevive ao recarregar */
+var ROUTE_OF = {lendo:'hoje', estante:'estante', resumo:'resumo', perfil:'perfil'}, routing = false;
+function routeNow(){ return view === 'livro' && state.focus ? 'livro/' + encodeURIComponent(state.focus) + '?de=' + (ROUTE_OF[backTo] || 'estante') : (ROUTE_OF[view] || 'hoje'); }
+function writeRoute(){
+if(routing) return;
+var r = routeNow(), h = '#/' + r;
+try{ sessionStorage.setItem('orelhinha-rota', r); }catch(e){}
+try{ if(location.hash !== h) history.pushState(null, '', h); }catch(e){}
+}
+function readRoute(r){
+r = String(r || '').replace(/^#?\/?/, '');
+var m = r.match(/^livro\/([^?]+)(?:\?de=(\w+))?/);
+if(m){ var id = decodeURIComponent(m[1]); if(byId(id)){ var back = {hoje:'lendo', estante:'estante', resumo:'resumo', perfil:'perfil'}[m[2]] || 'estante'; return {view:'livro', id:id, back:back}; } return null; }
+var v = {hoje:'lendo', estante:'estante', resumo:'resumo', perfil:'perfil'}[r.split('?')[0]];
+return v ? {view:v} : null;
+}
+function applyRoute(rt){
+routing = true;
+try{ if(rt.view === 'livro'){ backTo = rt.back; state.focus = rt.id; } go(rt.view); }
+finally{ routing = false; }
+try{ sessionStorage.setItem('orelhinha-rota', routeNow()); }catch(e){}
+}
+function startRoute(){
+var rt = readRoute(location.hash);
+if(!rt){ try{ rt = readRoute(sessionStorage.getItem('orelhinha-rota')); }catch(e){} }
+applyRoute(rt || {view:'lendo'});
+try{ history.replaceState(null, '', '#/' + routeNow()); }catch(e){}
+}
+window.addEventListener('popstate', function(){ var rt = readRoute(location.hash); if(rt) applyRoute(rt); });
 function openBook(id){ if(view !== 'livro') backTo = view; state.focus = id; go('livro'); }
 /* ações */
 function startReading(id){
@@ -5015,7 +5045,7 @@ $('fil-rail').addEventListener('scroll', railMore);
 window.addEventListener('resize', railMore);
 if(window.MutationObserver) new MutationObserver(railMore).observe($('fil-rail'), {childList: true, subtree: true});
 if(railMQ.addEventListener){ railMQ.addEventListener('change', function(){ dockRail(); }); deskMQ.addEventListener('change', function(){ if(view === 'resumo') renderResumo(); else if(view === 'estante') renderList(); }); }
-go('lendo');
+routing = true; go('lendo'); routing = false;
 Promise.resolve(initRemote()).then(onbAuto, onbAuto);
 setTimeout(onbAuto, 6000);
 /* perfil */
@@ -5161,6 +5191,7 @@ pfDialog({title: 'Apagar todos os seus dados?', text: 'Livros, leituras, anotaç
 
 /* ponte para a versão hospedada (orelhinha-cloud.js); dentro do Claude não faz nada */
 window.orelhinhaApp = {saveNow: saveNow, toast: toast, renderPerfil: renderPerfil, lsKey: LS_KEY};
+startRoute();
 })();
 </script>
 </body>
