@@ -3822,14 +3822,7 @@ justifyFull: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h
 function tbtn(cmd, label, inner){ return '<button type="button" class="tbtn" data-cmd="' + cmd + '" aria-label="' + label + '" title="' + label + '" aria-pressed="false">' + inner + '</button>'; }
 function docToolbar(){
 return '<div class="tb" role="toolbar" aria-label="Formatação do texto">' +
-'<label class="sr" for="doc-style">Estilo do parágrafo</label>' +
-'<select id="doc-style"><option value="p">Texto</option><option value="h1">Título 1</option><option value="h2">Título 2</option><option value="h3">Título 3</option><option value="h4">Subtítulo</option></select>' +
-tbtn('bold', 'Negrito', '<b>N</b>') + tbtn('italic', 'Itálico', '<i>I</i>') + tbtn('underline', 'Sublinhado', '<u>S</u>') +
-'<span class="sep" aria-hidden="true"></span>' +
-tbtn('insertUnorderedList', 'Lista com marcadores', TB_ICONS.insertUnorderedList) + tbtn('insertOrderedList', 'Lista numerada', TB_ICONS.insertOrderedList) +
-'<span class="sep" aria-hidden="true"></span>' +
-tbtn('justifyLeft', 'Alinhar à esquerda', TB_ICONS.justifyLeft) + tbtn('justifyCenter', 'Centralizar', TB_ICONS.justifyCenter) +
-tbtn('justifyRight', 'Alinhar à direita', TB_ICONS.justifyRight) + tbtn('justifyFull', 'Justificar', TB_ICONS.justifyFull) + '</div>';
+tbtn('bold', 'Negrito', '<b>N</b>') + tbtn('italic', 'Itálico', '<i>I</i>') + tbtn('underline', 'Sublinhado', '<u>S</u>') + '</div>';
 }
 /* livro */
 function buyUrl(b){
@@ -3986,7 +3979,7 @@ h += '</div>';
 h += '</div><div class="bk-r">';
 if(s === 'lido') h += fixBlock(b);
 h += '<div class="notes"><h3>Minhas anotações</h3><div class="doc">' + docToolbar() +
-'<div id="doc" class="docbody" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Documento de anotações do livro" data-bid="' + esc(b.id) + '" data-ph="Escreva suas anotações aqui. Use a barra acima para títulos, listas e destaques."></div></div>' +
+'<div id="doc" class="docbody" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Documento de anotações do livro" data-bid="' + esc(b.id) + '" data-ph="Escreva suas anotações aqui. Use a barra acima para negrito, itálico e sublinhado."></div></div>' +
 '<p class="doc-status" id="doc-status" aria-live="polite">Salvo automaticamente.</p></div>' + (tert ? '<div class="tert-row bk-end">' + tert + '</div>' : '') + '</div>';
 host.innerHTML = h;
 lineSetup(b);
